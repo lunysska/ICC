@@ -10,4 +10,4 @@ En seguida se comparte el enlace al almacén [LeonardoGallo](https://github.com/
 
 1. [Práctica 1](practica01.md) -> Línea de comandos y scripts
 2. [Práctica 2](practica02.md) -> Programación estructurada
-3. 
+3. [Práctica 3](practica03.md) -> Clases, objetos y paquetes
