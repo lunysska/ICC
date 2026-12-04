@@ -10,7 +10,7 @@ Implementa una clase `Cuenta` con los siguientes atributos:
 
 - `titular`: `String`
 - `saldo`: `double`
-- `fechaCreacion`: `int`
+- `fechaCreacion`: `String`
 - `tipo: char`
 
 Define cuatro constructores que permitan:
