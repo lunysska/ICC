@@ -12,6 +12,7 @@ Implementa una clase `Cuenta` con los siguientes atributos:
 - `saldo`: `double`
 - `fechaCreacion`: `String`
 - `tipo: char`
+- `noCuenta: int`
 
 Define cuatro constructores que permitan:
 
