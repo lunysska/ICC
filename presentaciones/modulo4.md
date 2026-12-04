@@ -783,26 +783,243 @@ $IMC = peso / estatura^2$
 - Se observa que en la sentencia que calcula el *IMC* se está empleando un casting implícito.
 
 ### Sesión 2. Teoría
-#### Tema:Varias formas de crear objetos en una misma clase
+#### Tema: Metodos
+# Métodos en Java
+
+## 1. ¿Qué son los métodos?
+
+Los métodos son bloques de código que realizan una tarea específica dentro de una clase. Permiten organizar el programa en operaciones independientes que pueden ejecutarse cuando son necesarias.
+
+Por ejemplo, en una clase `Cuenta` podemos definir métodos para depositar dinero, retirar dinero o consultar el saldo.
+
 ```java
-public Producto( string n, float p, char t){
-    nombre = n;
-    precio = p;
-    tipo = t;
+public class Cuenta {
+    String titular;
+    double saldo;
+    int numeroCuenta;
+
+    public void depositar(double cantidad) {
+        saldo = saldo + cantidad;
+    }
 }
 ```
 
-#### Tema: El constructor por omision
-#### Tema: Metodos
-- Que son
-- Su firma
-- El identificador unico
-- Los argumentos
-- Tipos de metodos: constructores,  setters, getters, de control, auxiliares
-- La sobrecarga de metodos
-- el valor de retorno de un método
+En este ejemplo, `depositar()` es un método que modifica el saldo de la cuenta.
 
-## Semana 7
+## 2. Firma de un método
+
+La firma de un método está formada por su **nombre y la lista de parámetros**, considerando su cantidad, tipo y orden.
+
+Ejemplo:
+
+```java
+public void depositar(double cantidad) {
+    saldo = saldo + cantidad;
+}
+```
+
+La firma es:
+
+```java
+depositar(double)
+```
+
+La firma no incluye:
+- El modificador de acceso (`public`, `private`, `protected`).
+- El tipo de retorno (`void`).
+- El nombre de los parámetros (`cantidad`).
+
+## 3. Identificador único de un método
+
+Dentro de una clase, la firma permite distinguir un método de otros métodos con el mismo nombre.
+
+Por ejemplo:
+
+```java
+public void depositar(double cantidad) {
+    saldo += cantidad;
+}
+
+public void retirar(double cantidad) {
+    saldo -= cantidad;
+}
+```
+
+Aunque ambos métodos reciben un parámetro de tipo `double`, tienen nombres diferentes y, por lo tanto, firmas diferentes.
+
+**Importante:** Dos métodos de una misma clase no pueden tener exactamente la misma firma.
+
+## 4. Parámetros y argumentos
+
+Aunque suelen utilizarse como sinónimos, son conceptos diferentes:
+
+- **Parámetros:** son las variables que se declaran en la definición del método y reciben los datos.
+- **Argumentos:** son los valores concretos que se envían al método cuando se invoca.
+
+Ejemplo:
+
+```java
+public void depositar(double cantidad) {
+    saldo += cantidad;
+}
+```
+
+En este caso, `cantidad` es un parámetro.
+
+Cuando invocamos el método:
+
+```java
+cuenta1.depositar(500.0);
+```
+
+El valor `500.0` es el argumento que se envía al método.
+
+## 5. Tipos de métodos
+
+Podemos clasificar los métodos según su función dentro de una clase.
+
+### a) Constructores
+
+Son elementos especiales que permiten crear e inicializar objetos. Tienen el mismo nombre de la clase y no declaran un tipo de retorno.
+
+```java
+public Cuenta(String titular, double saldo) {
+    this.titular = titular;
+    this.saldo = saldo;
+}
+```
+
+### b) Setters (métodos modificadores)
+
+Permiten asignar o modificar los valores de los atributos de un objeto.
+
+```java
+public void setTitular(String titular) {
+    this.titular = titular;
+}
+```
+
+### c) Getters (métodos de consulta)
+
+Permiten obtener y consultar el valor de los atributos de un objeto.
+
+```java
+public double getSaldo() {
+    return saldo;
+}
+```
+
+### d) Métodos de control
+
+Realizan operaciones que modifican el estado del objeto o controlan su comportamiento.
+
+Por ejemplo, en nuestra clase `Cuenta`:
+
+```java
+public void depositar(double cantidad) {
+    saldo += cantidad;
+}
+
+public void retirar(double cantidad) {
+    if (cantidad <= saldo) {
+        saldo -= cantidad;
+    }
+}
+```
+
+### e) Métodos auxiliares
+
+Son métodos que realizan tareas de apoyo para otros métodos. Ayudan a organizar el código y evitar repetir instrucciones.
+
+Por ejemplo:
+
+```java
+private boolean tieneSaldoSuficiente(double cantidad) {
+    return saldo >= cantidad;
+}
+```
+
+Este método puede utilizarse dentro de `retirar()` para verificar si existe saldo suficiente.
+
+**Nota:** Esta clasificación es funcional y didáctica. En Java, los constructores no son métodos propiamente dichos y las demás categorías no son tipos especiales definidos por el lenguaje.
+
+## 6. Sobrecarga de métodos (Overloading)
+
+La sobrecarga consiste en definir varios métodos con el mismo nombre, pero con diferentes firmas.
+
+Las diferencias pueden estar en:
+- La cantidad de parámetros.
+- El tipo de los parámetros.
+- El orden de los parámetros.
+
+Ejemplo:
+
+```java
+public void depositar(double cantidad) {
+    saldo += cantidad;
+}
+
+public void depositar(double cantidad, String concepto) {
+    saldo += cantidad;
+    System.out.println("Depósito por: " + concepto);
+}
+```
+
+Ambos métodos se llaman `depositar`, pero tienen firmas diferentes:
+
+```java
+depositar(double)
+depositar(double, String)
+```
+
+Podemos invocarlos de diferentes maneras:
+
+```java
+cuenta1.depositar(500.0);
+
+cuenta1.depositar(1000.0, "Ahorro");
+```
+
+**Importante:** Cambiar únicamente el tipo de retorno o el nombre de los parámetros no genera una firma diferente.
+
+## 7. Valor de retorno de un método
+
+Un método puede devolver un resultado después de realizar una operación. Para ello, se especifica el tipo de dato que regresará y se utiliza la palabra reservada `return`.
+
+Ejemplo:
+
+```java
+public double getSaldo() {
+    return saldo;
+}
+```
+
+En este caso:
+- `double` indica el tipo de dato que devuelve el método.
+- `return saldo` devuelve el valor del atributo `saldo`.
+
+Podemos almacenar el resultado en una variable:
+
+```java
+double saldoActual = cuenta1.getSaldo();
+```
+
+### Métodos que no devuelven valores
+
+Cuando un método realiza una operación, pero no necesita devolver un resultado, se utiliza la palabra reservada `void`.
+
+Ejemplo:
+
+```java
+public void depositar(double cantidad) {
+    saldo += cantidad;
+}
+```
+
+Este método modifica el saldo, pero no devuelve ningún valor.
+
+**Importante:** El tipo de retorno forma parte de la declaración del método, pero no de su firma.
+
 ### Sesión 1. Ayudantía de Teoría
 #### Tema: El método printf
 - **Ejemplo**: Definir un método en la clase RegistroMedico que imprima el nombre completo con el siguiente formato:  
